@@ -1,1 +1,80 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Como vamos</title><p style="font-family:system-ui;margin:20vh auto;text-align:center">Preparando el dashboard...</p>p></title>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Cómo vamos · Contexto Oculto / Hidden Context</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--surface:#fff;--line:#e6e6e3;--t1:#191919;--t2:#666;--t3:#8a8a8a;--s1:#257de0;--track:#efefef;--good:#0a7d22;--warn:#b25e00}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--surface:#191919;--line:#2c2c2c;--t1:#efefef;--t2:#9c9c9c;--t3:#7a7a7a;--s1:#338ced;--track:#2a2a2a;--good:#3fbf5a;--warn:#e59a3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t1);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:15px;margin:0 0 14px;font-weight:600}
+.sub{color:var(--t2);font-size:13px}.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.4fr 1fr}
+@media(max-width:820px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto}
+.tile .k{color:var(--t2);font-size:12.5px}.tile .v{font-size:30px;font-weight:650;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tile .d{font-size:12.5px;color:var(--t2)}.up{color:var(--good)}
+.hero{border-color:var(--s1)}.prog{height:8px;background:var(--track);border-radius:4px;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--s1);border-radius:4px}
+section{margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--t2);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td.n,th.n{text-align:right}tr:last-child td{border-bottom:0}
+a{color:var(--s1);text-decoration:none}.pill{font-size:11.5px;padding:2px 7px;border-radius:99px;background:var(--track);color:var(--t2);white-space:nowrap}
+.bar{display:grid;grid-template-columns:80px 1fr 64px;align-items:center;gap:10px;margin:9px 0;font-size:13.5px}.bar .t{height:14px}.bar .t i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums}
+ul.ins{margin:0;padding-left:18px}ul.ins li{margin:6px 0}
+#chart{position:relative}#tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;box-shadow:0 4px 14px #0002;display:none;white-space:nowrap}
+svg text{fill:var(--t2);font-size:11px}
+.login{max-width:340px;margin:12vh auto;text-align:center;padding:0 20px}.login input{width:100%;padding:11px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--t1);font-size:15px}
+.login .go{width:100%;padding:11px;border:0;border-radius:10px;background:var(--s1);color:#fff;font-size:15px;font-weight:600;margin-top:8px;cursor:pointer}.err{color:var(--warn);font-size:13px;min-height:18px;margin-top:8px}
+.pw{position:relative}.eye{position:absolute;right:8px;top:14px;border:0;background:transparent;color:var(--t2);font-size:12px;cursor:pointer}
+details{margin-top:14px}summary{cursor:pointer;color:var(--t2);font-size:13px}
+</style></head><body>
+<div class="login" id="login"><h1>Cómo vamos</h1><p class="sub">Contexto Oculto · Hidden Context</p>
+<form id="f"><input id="u" placeholder="Usuario" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+<div class="pw"><input id="p" type="password" placeholder="Contraseña" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" id="eye">ver</button></div>
+<button type="submit" class="go">Entrar</button><div class="err" id="err"></div></form></div>
+<div class="wrap" id="app" hidden></div>
+<script>
+const P={"s":"i+KoknIOk9r9uTMc0fLhvQ==","i":"4/5TV24kbVG8Favn","c":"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"};
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+document.getElementById('eye').onclick=()=>{const p=document.getElementById('p');p.type=p.type==='password'?'text':'password'};
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const err=document.getElementById('err');err.textContent='Abriendo…';
+ const u=document.getElementById('u').value.toLowerCase().normalize('NFKC').trim(),pw=document.getElementById('p').value.normalize('NFKC').trim();
+ try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(u+':'+pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(P.s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(P.i)},key,b(P.c))));
+  document.getElementById('login').remove();render(d);}catch(x){err.textContent='Usuario o contraseña incorrectos.'}};
+const fmt=n=>n==null?'—':Number(n).toLocaleString('es-PE');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dd=s=>{const p=String(s).split('-');return p[2]+'/'+p[1]};const sign=n=>n>0?'+'+n:String(n);
+function render(d){const a=document.getElementById('app');a.hidden=false;const h=d.hero,g=d.goal,pct=Math.min(100,Math.round(h.fp1k/g.follows_per_1k*100));
+ const maxV=Math.max(1,...d.platforms.map(p=>p.views));
+ const row=v=>`<tr><td>${v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>`:esc(v.title)}</td><td><span class="pill">${esc(v.platform)}</span></td><td>${dd(v.date)}</td><td class="n">${fmt(v.views)}</td><td class="n">${v.watch_s==null?'—':v.watch_s+' s'}</td></tr>`;
+ const thead='<tr><th>Video</th><th>Dónde</th><th>Fecha</th><th class="n">Vistas</th><th class="n">Prom. visto</th></tr>';
+ a.innerHTML=`<h1>Cómo vamos</h1><div class="sub">Contexto Oculto · Hidden Context · actualizado ${esc(d.updated)}</div>
+<section class="grid g4">
+ <div class="card tile hero"><div class="k">Seguidores por cada 1.000 vistas</div><div class="v">${h.fp1k.toLocaleString('es-PE')}</div><div class="d">Meta: ${g.follows_per_1k} al ${dd(g.deadline)} · ${esc(h.fp1k_source)}</div><div class="prog" role="img" aria-label="${pct}% de la meta"><i style="width:${pct}%"></i></div></div>
+ <div class="card tile"><div class="k">Seguidores (todas las cuentas)</div><div class="v">${fmt(h.followers)}</div><div class="d ${h.followers_delta7>0?'up':''}">${sign(h.followers_delta7)} en 7 días</div></div>
+ <div class="card tile"><div class="k">Vistas (últimos 7 días)</div><div class="v">${fmt(h.views7)}</div><div class="d">${h.posts7} publicaciones medidas</div></div>
+ <div class="card tile"><div class="k">Lo que importa ahora</div><div style="font-size:13.5px;margin-top:6px">${esc(d.insights[0]||'')}</div></div>
+</section>
+<section class="grid g2"><div class="card"><h2>Seguidores totales en el tiempo</h2><div id="chart"></div></div>
+<div class="card"><h2>Vistas por plataforma · 7 días</h2>${d.platforms.map(p=>`<div class="bar"><span>${esc(p.name)}</span><div class="t"><i style="width:${(p.views/maxV*100).toFixed(1)}%"></i></div><span class="val">${fmt(p.views)}</span></div>`).join('')}</div></section>
+<section class="card"><h2>Cuentas</h2><table><tr><th>Cuenta</th><th class="n">Seguidores</th><th class="n">7 días</th></tr>${d.accounts.map(x=>`<tr><td>${esc(x.name)}</td><td class="n">${fmt(x.now)}</td><td class="n ${x.delta7>0?'up':''}">${sign(x.delta7)}</td></tr>`).join('')}</table></section>
+<section class="grid g2"><div class="card"><h2>Los que mejor van · 7 días</h2><table>${thead}${d.top.map(row).join('')}</table></div>
+<div class="card"><h2>Lo que viene</h2><table><tr><th>Día</th><th>9:00</th><th>19:00</th></tr>${d.schedule.map(s=>`<tr><td>${dd(s.date)}</td><td>${esc(s.am)}</td><td>${esc(s.pm)}</td></tr>`).join('')}</table></div></section>
+<section class="card"><h2>Los que peor van · 7 días</h2><table>${thead}${d.bottom.map(row).join('')}</table></section>
+<section class="card"><h2>Qué aprendimos</h2><ul class="ins">${d.insights.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+${d.errors.length?`<details><summary>Avisos técnicos</summary><ul class="ins">${d.errors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></details>`:''}</section>`;
+ line(d.series)}
+function line(s){const el=document.getElementById('chart'),W=el.clientWidth||600,H=220,L=34,R=14,T=14,Bm=26;
+ const max=Math.max(5,...s.map(p=>p.total))*1.15,n=s.length-1,x=i=>L+(n<1?0:i*(W-L-R)/n),y=v=>T+(H-T-Bm)*(1-v/max);
+ const ticks=[0,Math.round(max/2),Math.round(max)];
+ let g=ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('');
+ const step=Math.max(1,Math.ceil(s.length/6));
+ const xl=s.map((p,i)=>(i%step===0||i===n)?`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${dd(p.date)}</text>`:'').join('');
+ const pts=s.map((p,i)=>`${x(i)},${y(p.total)}`).join(' ');
+ el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Seguidores totales por día">${g}${xl}<polyline points="${pts}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>${s.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.total)}" r="${i===n?5:4}" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>`).join('')}<text x="${x(n)-8}" y="${y(s[n].total)-10}" text-anchor="end" style="fill:var(--t1);font-weight:600;font-size:12px">${s[n].total}</text><line id="cx" y1="${T}" y2="${H-Bm}" stroke="var(--t3)" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="hit"/></svg><div id="tip"></div>`;
+ const hit=el.querySelector('#hit'),tip=el.querySelector('#tip'),cx=el.querySelector('#cx');
+ hit.onmousemove=e=>{const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(n,Math.round((e.clientX-r.left-L)/((W-L-R)/Math.max(1,n)))));
+  cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.style.display='';tip.style.display='block';tip.innerHTML=`<b>${s[i].total}</b> seguidores · ${dd(s[i].date)}`;
+  tip.style.left=Math.min(W-160,x(i)+10)+'px';tip.style.top=Math.max(0,y(s[i].total)-36)+'px'};
+ hit.onmouseleave=()=>{tip.style.display='none';cx.style.display='none'}}
+</script></body></html>
